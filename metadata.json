@@ -1,0 +1,8 @@
+{
+  "name": "McDonald's France — Good Food. Good Times.",
+  "description": "McDonald's France inspired brand experience featuring the complete 12-category menu, breakfast classics, seasonal campaigns, sourcing commitments, and restaurant finder.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
