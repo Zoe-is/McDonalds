@@ -1,5 +1,67 @@
-import type { MenuCategory, MenuProduct } from '../data/menuData';
+import {
+  MENU_CATEGORIES,
+  MENU_PRODUCTS,
+  type MenuCategory,
+  type MenuProduct,
+} from '../data/menuData';
 import type { RegionalHub } from '../data/brandData';
+import type { AppRoute } from '../components/SiteHeader';
+
+export interface ParsedRoute {
+  route: AppRoute;
+  productId?: string;
+  category?: MenuCategory | 'All';
+  hasExplicitCategory?: boolean;
+  missingPath?: string;
+}
+
+export function parseRoute(pathname: string, search = ''): ParsedRoute {
+  const cleanPath = pathname.replace(/\/+$/, '') || '/';
+  const params = new URLSearchParams(search);
+  const rawCategory = params.get('category');
+  const matchedCategory = MENU_CATEGORIES.find((c) => c === rawCategory);
+
+  if (cleanPath === '/') {
+    return { route: 'home' };
+  }
+  if (cleanPath === '/menu') {
+    return {
+      route: 'menu',
+      category: matchedCategory ?? 'All',
+      hasExplicitCategory: Boolean(matchedCategory),
+    };
+  }
+  if (cleanPath.startsWith('/menu/')) {
+    const rawSlug = cleanPath.slice('/menu/'.length);
+    if (!rawSlug || rawSlug.includes('/')) {
+      return { route: 'not-found', missingPath: cleanPath };
+    }
+    let slug = rawSlug;
+    try {
+      slug = decodeURIComponent(rawSlug);
+    } catch {
+      return { route: 'not-found', missingPath: cleanPath };
+    }
+    const exists = MENU_PRODUCTS.some((p) => p.id === slug);
+    if (!exists) {
+      return { route: 'not-found', missingPath: cleanPath };
+    }
+    return { route: 'product', productId: slug };
+  }
+  if (cleanPath === '/breakfast') {
+    return { route: 'breakfast' };
+  }
+  if (cleanPath === '/offers') {
+    return { route: 'offers' };
+  }
+  if (cleanPath === '/about') {
+    return { route: 'about' };
+  }
+  if (cleanPath === '/contact') {
+    return { route: 'contact' };
+  }
+  return { route: 'not-found', missingPath: cleanPath };
+}
 
 export type SortOption = 'featured' | 'alpha-asc' | 'alpha-desc' | 'category';
 export type DietaryFilter = 'all' | 'vegetarian' | 'limited';

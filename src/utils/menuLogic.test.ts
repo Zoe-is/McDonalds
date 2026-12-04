@@ -10,6 +10,7 @@ import {
   getTrayTotalCount,
   searchRegionalHubs,
   validateContactForm,
+  parseRoute,
 } from './menuLogic';
 
 test('menu data covers all 12 required categories with products', () => {
@@ -108,4 +109,30 @@ test('validateContactForm catches invalid fields and accepts valid input', () =>
   });
   assert.equal(valid.valid, true);
   assert.deepEqual(valid.errors, {});
+});
+
+test('parseRoute resolves valid routes, categories, products, and 404s', () => {
+  assert.deepEqual(parseRoute('/'), { route: 'home' });
+  assert.deepEqual(parseRoute('/menu/'), {
+    route: 'menu',
+    category: 'All',
+    hasExplicitCategory: false,
+  });
+  assert.deepEqual(parseRoute('/menu', '?category=Sides%20%26%20Fries'), {
+    route: 'menu',
+    category: 'Sides & Fries',
+    hasExplicitCategory: true,
+  });
+  assert.deepEqual(parseRoute('/menu/big-mac'), {
+    route: 'product',
+    productId: 'big-mac',
+  });
+  assert.deepEqual(parseRoute('/breakfast'), { route: 'breakfast' });
+  assert.deepEqual(parseRoute('/offers'), { route: 'offers' });
+  assert.deepEqual(parseRoute('/about'), { route: 'about' });
+  assert.deepEqual(parseRoute('/contact'), { route: 'contact' });
+
+  assert.equal(parseRoute('/nonexistent').route, 'not-found');
+  assert.equal(parseRoute('/menu/not-a-real-burger').route, 'not-found');
+  assert.equal(parseRoute('/menu/big-mac/extra').route, 'not-found');
 });

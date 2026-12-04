@@ -17,10 +17,10 @@ export const HomePage: React.FC<HomePageProps> = ({
   onOpenTray,
   onQuickAdd,
 }) => {
-  const bigMac = MENU_PRODUCTS.find((p) => p.id === 'big-mac')!;
-  const burger280 = MENU_PRODUCTS.find((p) => p.id === '280-original')!;
-  const nuggets = MENU_PRODUCTS.find((p) => p.id === 'chicken-mcnuggets')!;
-  const veggieNuggets = MENU_PRODUCTS.find((p) => p.id === 'veggie-mcplant-nuggets')!;
+  const bigMac = MENU_PRODUCTS.find((p) => p.id === 'big-mac') ?? MENU_PRODUCTS[0];
+  const burger280 = MENU_PRODUCTS.find((p) => p.id === '280-original') ?? MENU_PRODUCTS[1] ?? MENU_PRODUCTS[0];
+  const nuggets = MENU_PRODUCTS.find((p) => p.id === 'chicken-mcnuggets') ?? MENU_PRODUCTS[2] ?? MENU_PRODUCTS[0];
+  const veggieNuggets = MENU_PRODUCTS.find((p) => p.id === 'veggie-mcplant-nuggets') ?? MENU_PRODUCTS[3] ?? MENU_PRODUCTS[0];
 
   return (
     <div>

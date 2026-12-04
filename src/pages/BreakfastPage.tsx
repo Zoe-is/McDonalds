@@ -22,8 +22,8 @@ export const BreakfastPage: React.FC<BreakfastPageProps> = ({
   );
   const hotDrinks = MENU_PRODUCTS.filter((p) => p.category === 'Hot Drinks');
 
-  const [selectedFoodId, setSelectedFoodId] = useState(breakfastSavory[0].id);
-  const [selectedDrinkId, setSelectedDrinkId] = useState(hotDrinks[1]?.id ?? hotDrinks[0].id);
+  const [selectedFoodId, setSelectedFoodId] = useState(breakfastSavory[0]?.id ?? '');
+  const [selectedDrinkId, setSelectedDrinkId] = useState(hotDrinks[1]?.id ?? hotDrinks[0]?.id ?? '');
   const [comboAdded, setComboAdded] = useState(false);
 
   const handleAddMorningPairing = () => {

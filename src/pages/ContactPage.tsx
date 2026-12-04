@@ -183,7 +183,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   <svg
                     viewBox="0 0 100 100"
                     className="w-full max-w-[340px] mx-auto h-64"
-                    role="img"
+                    role="group"
                     aria-label="Interactive regional map of France showing McDonald's city hubs"
                   >
                     {/* Simplified France Hexagon Outline */}

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import type { IllustrationKind } from '../data/menuData';
 
 interface ProductVisualProps {
@@ -215,6 +215,11 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
   preferIllustration = false,
 }) => {
   const [imgFailed, setImgFailed] = useState(false);
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [photoAsset]);
+
   const showPhoto = Boolean(photoAsset) && !preferIllustration && !imgFailed;
 
   return (

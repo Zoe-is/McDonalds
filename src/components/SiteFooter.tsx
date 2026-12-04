@@ -71,12 +71,12 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onNavigate }) => {
                 </a>
               </li>
               <li>
-                <a href="/about#sourcing" onClick={(e) => handleLink(e, '/about')} className="hover:text-[#FFC72C] transition-colors">
+                <a href="/about#sourcing" onClick={(e) => handleLink(e, '/about#sourcing')} className="hover:text-[#FFC72C] transition-colors">
                   French Agricultural Sourcing
                 </a>
               </li>
               <li>
-                <a href="/about#sustainability" onClick={(e) => handleLink(e, '/about')} className="hover:text-[#FFC72C] transition-colors">
+                <a href="/about#sustainability" onClick={(e) => handleLink(e, '/about#sustainability')} className="hover:text-[#FFC72C] transition-colors">
                   Reusable Dine-In Tableware
                 </a>
               </li>
@@ -99,7 +99,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onNavigate }) => {
                 </a>
               </li>
               <li>
-                <a href="/contact#faq" onClick={(e) => handleLink(e, '/contact')} className="hover:text-[#FFC72C] transition-colors">
+                <a href="/contact#faq" onClick={(e) => handleLink(e, '/contact#faq')} className="hover:text-[#FFC72C] transition-colors">
                   Allergens &amp; Pricing FAQ
                 </a>
               </li>

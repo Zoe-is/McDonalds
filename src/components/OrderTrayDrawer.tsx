@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { X, Plus, Minus, Trash2, MapPin, CheckCircle2 } from 'lucide-react';
 import { REGIONAL_HUBS } from '../data/brandData';
 import type { TrayItem } from '../utils/menuLogic';
@@ -27,6 +27,20 @@ export const OrderTrayDrawer: React.FC<OrderTrayDrawerProps> = ({
 }) => {
   const [submittedOrderRef, setSubmittedOrderRef] = useState<string | null>(null);
 
+  useEffect(() => {
+    if (!isOpen) {
+      setSubmittedOrderRef(null);
+      return;
+    }
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) {
     return null;
   }
@@ -46,6 +60,11 @@ export const OrderTrayDrawer: React.FC<OrderTrayDrawerProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="order-tray-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) {
+          onClose();
+        }
+      }}
     >
       <div className="w-full max-w-md bg-white h-full flex flex-col border-l border-[#E6E3DC]">
         <div className="px-6 py-5 border-b border-[#E6E3DC] flex items-center justify-between">

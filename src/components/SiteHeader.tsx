@@ -9,7 +9,8 @@ export type AppRoute =
   | 'breakfast'
   | 'offers'
   | 'about'
-  | 'contact';
+  | 'contact'
+  | 'not-found';
 
 interface SiteHeaderProps {
   currentRoute: AppRoute;
