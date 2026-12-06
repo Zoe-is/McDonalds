@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { IMAGE_ASSETS, MENU_PRODUCTS } from '../data/menuData';
 import type { MenuProduct } from '../data/menuData';
 import { ProductVisual } from '../components/ProductVisual';
+import { FoodSlideshow } from '../components/FoodSlideshow';
 
 interface HomePageProps {
   onNavigate: (path: string) => void;
@@ -76,6 +77,9 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </div>
       </section>
+
+      {/* PREMIUM FULL-WIDTH FOOD IMAGE SLIDESHOW */}
+      <FoodSlideshow onNavigate={onNavigate} />
 
       {/* 2. FEATURED SIGNATURES — ASYMMETRICAL EDITORIAL SHOWCASE */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
