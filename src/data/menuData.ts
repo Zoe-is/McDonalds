@@ -28,12 +28,18 @@ export const MENU_CATEGORIES: MenuCategory[] = [
 ];
 
 export const IMAGE_ASSETS = {
-  burgerHero: '/src/assets/images/hero_signature_burger_1796408979879.jpg',
-  chickenFries: '/src/assets/images/crispy_chicken_fries_1796408980284.jpg',
-  breakfastCoffee: '/src/assets/images/breakfast_mcmuffin_coffee_1796408980744.jpg',
-  dessertsSweets: '/src/assets/images/desserts_mcflurry_sweets_1796408981423.jpg',
-  coldDrinks: '/src/assets/images/cold_drinks_refreshers_1796408981567.jpg',
-  wrapsSalads: '/src/assets/images/fresh_wraps_salads_1796408982077.jpg',
+  burgerHero:
+    'https://s7d1.scene7.com/is/image/mcdonalds/DC_202302_0005-999_BigMac_1564x1564-1?wid=1200&fmt=png-alpha',
+  chickenFries:
+    'https://s7d1.scene7.com/is/image/mcdonalds/DC_202403_8946_EVM_M_10McNuggets_Coke_Glassv26_1564x1564?wid=1200&fmt=png-alpha',
+  breakfastCoffee:
+    'https://s7d1.scene7.com/is/image/mcdonalds/DC_202004_0046_EggMcMuffin_1564x1564-1?wid=1200&fmt=png-alpha',
+  dessertsSweets:
+    'https://s7d1.scene7.com/is/image/mcdonalds/DC_202002_3832_OREOMcFlurry_1564x1564-1?wid=1200&fmt=png-alpha',
+  coldDrinks:
+    'https://s7d1.scene7.com/is/image/mcdonalds/DC_202112_0521_MediumCoke_Glass_1564x1564-1?wid=1200&fmt=png-alpha',
+  wrapsSalads:
+    'https://eu-images.contentstack.com/v3/assets/blt5004e64d3579c43f/blt381b451720b3ad7e/682df47e90c1944f8c1e8dea/SALADE_CAESAR_CLASSIC_TBWA_400x400px_72DPI.png?auto=webp&width=1000',
 } as const;
 
 export type IllustrationKind =
@@ -147,6 +153,8 @@ export const MENU_PRODUCTS: MenuProduct[] = [
     variations: STANDARD_BURGER_VARIATIONS,
     priceLabel: 'Price varies by restaurant',
     availabilityNote: 'Available at participating restaurants across France.',
+    photoAsset:
+      'https://s7d1.scene7.com/is/image/mcdonalds/DC_202201_0007-005_QuarterPounderwithCheese_1564x1564-1?wid=1200&fmt=png-alpha',
     illustration: 'burger-classic',
   },
   {
@@ -247,6 +255,8 @@ export const MENU_PRODUCTS: MenuProduct[] = [
     variations: STANDARD_BURGER_VARIATIONS,
     priceLabel: 'Price varies by restaurant',
     availabilityNote: 'Permanent menu item; availability varies by restaurant.',
+    photoAsset:
+      'https://s7d1.scene7.com/is/image/mcdonalds/t-mcdonalds-Double-Cheeseburger?wid=1200&fmt=png-alpha',
     illustration: 'burger-double',
   },
   {
@@ -307,7 +317,8 @@ export const MENU_PRODUCTS: MenuProduct[] = [
     priceLabel: 'Price varies by restaurant',
     availabilityNote: 'Available all day after breakfast hours across France.',
     isFeatured: true,
-    photoAsset: IMAGE_ASSETS.chickenFries,
+    photoAsset:
+      'https://s7d1.scene7.com/is/image/mcdonalds/t-mcdonalds-Chicken-McNuggets-10pc?wid=1200&fmt=png-alpha',
     illustration: 'chicken-nuggets',
   },
   {
@@ -327,6 +338,8 @@ export const MENU_PRODUCTS: MenuProduct[] = [
     variations: STANDARD_BURGER_VARIATIONS,
     priceLabel: 'Price varies by restaurant',
     availabilityNote: 'Permanent menu item across participating restaurants.',
+    photoAsset:
+      'https://eu-images.contentstack.com/v3/assets/blt5004e64d3579c43f/blt2b9f23635d3d4666/667e822f982cf0189890b966/McChicken_GLOBAL_400x400px_300DPI_V4.png?auto=webp&width=1000',
     illustration: 'chicken-burger',
   },
   {
@@ -366,6 +379,8 @@ export const MENU_PRODUCTS: MenuProduct[] = [
     variations: STANDARD_BURGER_VARIATIONS,
     priceLabel: 'Price varies by restaurant',
     availabilityNote: 'Available at participating McDonald’s France restaurants.',
+    photoAsset:
+      'https://s7d1.scene7.com/is/image/mcdonalds/DC_202212_0114_EVM_M_SpicyCrispyChickenSandwich_PotatoBun_1564x1564-1?wid=1200&fmt=png-alpha',
     illustration: 'chicken-burger',
   },
 
@@ -387,6 +402,8 @@ export const MENU_PRODUCTS: MenuProduct[] = [
     variations: STANDARD_BURGER_VARIATIONS,
     priceLabel: 'Price varies by restaurant',
     availabilityNote: 'Permanent menu item across McDonald’s France.',
+    photoAsset:
+      'https://s7d1.scene7.com/is/image/mcdonalds/t-mcdonalds-Filet-O-Fish?wid=1200&fmt=png-alpha',
     illustration: 'fish-sandwich',
   },
   {
@@ -622,7 +639,8 @@ export const MENU_PRODUCTS: MenuProduct[] = [
     availabilityNote: 'Available all day after breakfast hours.',
     isVegetarian: true,
     isFeatured: true,
-    photoAsset: IMAGE_ASSETS.chickenFries,
+    photoAsset:
+      'https://s7d1.scene7.com/is/image/mcdonalds/DC_202002_6050_SmallFrenchFries_Standing_1564x1564-1?wid=1200&fmt=png-alpha',
     illustration: 'fries',
   },
   {
@@ -783,6 +801,8 @@ export const MENU_PRODUCTS: MenuProduct[] = [
     priceLabel: 'Price varies by restaurant',
     availabilityNote: 'Availability varies by restaurant during breakfast service.',
     isLimitedTime: true,
+    photoAsset:
+      'https://s7d1.scene7.com/is/image/mcdonalds/DC_201908_9839_BEC_McGriddle_1564x1564-1?wid=1200&fmt=png-alpha',
     illustration: 'mcmuffin',
   },
   {
@@ -1210,7 +1230,8 @@ export const MENU_PRODUCTS: MenuProduct[] = [
     availabilityNote: 'Available all day at McCafé and participating counters.',
     isFeatured: true,
     isVegetarian: true,
-    photoAsset: IMAGE_ASSETS.breakfastCoffee,
+    photoAsset:
+      'https://eu-images.contentstack.com/v3/assets/blt5004e64d3579c43f/bltd89cfbb91d35075e/6908b71f0473aa5bc536346e/CompoBorne_400x400px_McCAFE_Allonge_M_300dpi.png?auto=webp&width=1000',
     illustration: 'hot-drink',
   },
   {
@@ -1291,6 +1312,8 @@ export const MENU_PRODUCTS: MenuProduct[] = [
     priceLabel: 'Price varies by restaurant',
     availabilityNote: 'Available all day after breakfast hours; book/toy editions rotate regularly.',
     isFeatured: true,
+    photoAsset:
+      'https://s7d1.scene7.com/is/image/mcdonalds/DC_202606_6975_HamburgerHappyMeal_AppleSlices_WhiteMilkCarton_Left_1564x1564?wid=1200&fmt=png-alpha',
     illustration: 'happy-meal',
   },
   {

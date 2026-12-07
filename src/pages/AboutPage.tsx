@@ -120,13 +120,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             </ul>
           </div>
           <div className="lg:col-span-6">
-            <div className="rounded-lg overflow-hidden border border-[#E6E3DC]">
+            <div className="rounded-lg overflow-hidden border border-[#E6E3DC] bg-[#FAF9F6] p-6">
               <img
                 src={IMAGE_ASSETS.wrapsSalads}
-                alt="Freshly prepared chicken wrap and Caesar salad with crisp greens"
+                alt="Official McDonald’s France Caesar salad with fresh greens"
                 referrerPolicy="no-referrer"
                 loading="lazy"
-                className="w-full aspect-[4/3] object-cover"
+                className="w-full aspect-[4/3] object-contain"
               />
             </div>
           </div>
@@ -138,13 +138,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           className="bg-[#FAF9F6] border border-[#E6E3DC] rounded-lg p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
         >
           <div className="lg:col-span-6 order-2 lg:order-1">
-            <div className="rounded-lg overflow-hidden border border-[#E6E3DC]">
+            <div className="rounded-lg overflow-hidden border border-[#E6E3DC] bg-white p-6">
               <img
                 src={IMAGE_ASSETS.coldDrinks}
-                alt="Reusable cold beverage glassware and chilled refreshments"
+                alt="Official McDonald’s reusable beverage glass with chilled Coca-Cola"
                 referrerPolicy="no-referrer"
                 loading="lazy"
-                className="w-full aspect-[4/3] object-cover"
+                className="w-full aspect-[4/3] object-contain"
               />
             </div>
           </div>

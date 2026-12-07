@@ -51,12 +51,12 @@ export const OffersPage: React.FC<OffersPageProps> = ({
           </div>
 
           <div className="lg:col-span-6">
-            <div className="rounded-lg overflow-hidden border border-white/20">
+            <div className="rounded-lg overflow-hidden border border-white/20 bg-[#27251F]/25 p-6">
               <img
                 src={IMAGE_ASSETS.chickenFries}
-                alt="Menu Best Of combination featuring crispy chicken burger, nuggets, and golden fries"
+                alt="Official McDonald’s 10-piece Chicken McNuggets Meal with golden French fries and iced Coca-Cola"
                 referrerPolicy="no-referrer"
-                className="w-full aspect-[4/3] object-cover"
+                className="w-full aspect-[4/3] object-contain"
               />
             </div>
           </div>
@@ -179,7 +179,6 @@ export const OffersPage: React.FC<OffersPageProps> = ({
                   photoAsset={item.photoAsset}
                   illustration={item.illustration}
                   aspectClass="aspect-[4/3]"
-                  preferIllustration
                 />
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>
@@ -239,9 +238,9 @@ export const OffersPage: React.FC<OffersPageProps> = ({
                 <ProductVisual
                   name={item.name}
                   category="Happy Meal"
+                  photoAsset={item.photoAsset}
                   illustration={item.illustration}
                   aspectClass="aspect-[4/3]"
-                  preferIllustration
                 />
                 <div className="p-4 flex-1 flex flex-col justify-between">
                   <h3 className="font-display text-sm font-extrabold text-[#27251F]">
@@ -262,13 +261,13 @@ export const OffersPage: React.FC<OffersPageProps> = ({
 
         {/* 4. McCafé Sweet Pause */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border border-[#E6E3DC] rounded-lg overflow-hidden">
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-6 bg-[#FAF9F6] p-6">
             <img
               src={IMAGE_ASSETS.dessertsSweets}
-              alt="McFlurry ice cream, baked apple pie, and chocolate hazelnut McPops"
+              alt="Official McDonald’s OREO McFlurry swirled ice cream cup"
               referrerPolicy="no-referrer"
               loading="lazy"
-              className="w-full aspect-[4/3] object-cover"
+              className="w-full aspect-[4/3] object-contain"
             />
           </div>
           <div className="lg:col-span-6 p-8 sm:p-10 space-y-4">

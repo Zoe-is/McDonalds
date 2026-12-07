@@ -9,11 +9,13 @@ import {
 
 interface FoodSlideshowProps {
   onNavigate: (path: string) => void;
+  onOpenTray?: () => void;
   autoPlayMs?: number;
 }
 
 export const FoodSlideshow: React.FC<FoodSlideshowProps> = ({
   onNavigate,
+  onOpenTray,
   autoPlayMs = 5500,
 }) => {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -98,7 +100,7 @@ export const FoodSlideshow: React.FC<FoodSlideshowProps> = ({
     <section
       id="food-slideshow"
       aria-roledescription="carousel"
-      aria-label="McDonald's Featured Food Showcase"
+      aria-label="McDonald's Featured Meals Hero Slideshow"
       data-testid="food-slideshow"
       data-active-slide={activeSlide.id}
       tabIndex={0}
@@ -115,7 +117,7 @@ export const FoodSlideshow: React.FC<FoodSlideshowProps> = ({
         backgroundColor: theme.backgroundHex,
         color: theme.textHex,
       }}
-      className="relative w-full overflow-hidden border-y border-[#27251F]/10 transition-colors duration-500 ease-out focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#FFC72C]"
+      className="relative w-full overflow-hidden border-b border-[#27251F]/10 transition-colors duration-500 ease-out focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#FFC72C]"
     >
       {/* Subtle Studio Spotlight Glow (only on cutout slides so high-key-white stays pure #FFFFFF) */}
       {activeSlide.presentation === 'cutout' && (
@@ -137,14 +139,14 @@ export const FoodSlideshow: React.FC<FoodSlideshowProps> = ({
         </div>
       )}
 
-      {/* Main Widescreen Slideshow Stage */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8 lg:pt-14 lg:pb-10">
+      {/* Main Widescreen Hero Slideshow Stage */}
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8 lg:pt-14 lg:pb-12">
         <div
           aria-live="polite"
           aria-atomic="true"
-          className="grid grid-cols-1 lg:grid-cols-12 items-center gap-6 lg:gap-10 min-h-[460px] lg:min-h-[530px]"
+          className="grid grid-cols-1 lg:grid-cols-12 items-center gap-6 lg:gap-10 min-h-[480px] lg:min-h-[550px]"
         >
-          {/* Left Column: Bold Commercial Typography & Single Primary CTA */}
+          {/* Left Column: Bold Commercial Typography & Hero CTAs */}
           <div className="lg:col-span-5 flex flex-col justify-center items-start order-2 lg:order-1">
             <div className="flex items-center gap-3 mb-4">
               <span
@@ -166,9 +168,9 @@ export const FoodSlideshow: React.FC<FoodSlideshowProps> = ({
               </span>
             </div>
 
-            <h2 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-black uppercase tracking-tight leading-[0.98] text-balance">
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-black uppercase tracking-tight leading-[0.98] text-balance">
               {activeSlide.headline}
-            </h2>
+            </h1>
 
             {activeSlide.subtitle && (
               <p
@@ -179,7 +181,7 @@ export const FoodSlideshow: React.FC<FoodSlideshowProps> = ({
               </p>
             )}
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <button
                 type="button"
                 onClick={() => onNavigate(activeSlide.ctaPath)}
@@ -187,11 +189,22 @@ export const FoodSlideshow: React.FC<FoodSlideshowProps> = ({
                   backgroundColor: theme.buttonBgHex,
                   color: theme.buttonTextHex,
                 }}
-                className="inline-flex items-center gap-2.5 px-7 py-4 rounded-md text-xs sm:text-sm font-black tracking-[0.12em] uppercase whitespace-nowrap shrink-0 transition-transform duration-200 ease-out hover:-translate-y-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFC72C]"
+                className="inline-flex items-center gap-2.5 px-7 py-4 rounded-md text-xs sm:text-sm font-black tracking-[0.1em] uppercase whitespace-nowrap shrink-0 transition-transform duration-200 ease-out hover:-translate-y-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFC72C]"
               >
                 <span>{activeSlide.ctaLabel}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
+
+              {onOpenTray && (
+                <button
+                  type="button"
+                  onClick={onOpenTray}
+                  style={controlSurfaceStyle}
+                  className="inline-flex items-center gap-2 px-6 py-4 rounded-md border text-xs sm:text-sm font-bold tracking-[0.06em] uppercase whitespace-nowrap shrink-0 transition-opacity hover:opacity-85 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFC72C]"
+                >
+                  <span>Order Now</span>
+                </button>
+              )}
             </div>
           </div>
 

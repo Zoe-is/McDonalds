@@ -259,7 +259,7 @@ export const MenuPage: React.FC<MenuPageProps> = ({
                 aria-label="Category spotlight"
                 className="border border-[#E6E3DC] rounded-lg overflow-hidden bg-[#27251F] text-white grid grid-cols-1 lg:grid-cols-12 items-stretch"
               >
-                <div className="lg:col-span-6 relative min-h-[260px]">
+                <div className="lg:col-span-6 relative min-h-[260px] bg-[#1F1D18] flex items-center justify-center p-6">
                   <img
                     src={
                       spotlightProduct.photoAsset ||
@@ -268,7 +268,7 @@ export const MenuPage: React.FC<MenuPageProps> = ({
                     }
                     alt={spotlightProduct.name}
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover lg:absolute lg:inset-0"
+                    className="w-full h-full max-h-[320px] object-contain"
                   />
                 </div>
                 <div className="lg:col-span-6 p-8 sm:p-10 flex flex-col justify-center space-y-4">
@@ -389,7 +389,6 @@ export const MenuPage: React.FC<MenuPageProps> = ({
                       photoAsset={product.photoAsset}
                       illustration={product.illustration}
                       aspectClass="aspect-[4/3]"
-                      preferIllustration={!product.isFeatured}
                     />
                     <div className="p-6 flex-1 flex flex-col justify-between">
                       <div>

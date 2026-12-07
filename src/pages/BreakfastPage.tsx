@@ -71,12 +71,12 @@ export const BreakfastPage: React.FC<BreakfastPageProps> = ({
           </div>
 
           <div className="lg:col-span-6">
-            <div className="rounded-lg overflow-hidden border border-[#27251F]/15">
+            <div className="rounded-lg overflow-hidden border border-[#27251F]/15 bg-white/75 p-6">
               <img
                 src={IMAGE_ASSETS.breakfastCoffee}
-                alt="Toasted Egg and Bacon McMuffin beside a butter croissant and cappuccino"
+                alt="Official McDonald’s Egg McMuffin breakfast sandwich"
                 referrerPolicy="no-referrer"
-                className="w-full aspect-[4/3] object-cover"
+                className="w-full aspect-[4/3] object-contain"
               />
             </div>
           </div>
@@ -112,7 +112,6 @@ export const BreakfastPage: React.FC<BreakfastPageProps> = ({
                   photoAsset={item.photoAsset}
                   illustration={item.illustration}
                   aspectClass="aspect-[4/3]"
-                  preferIllustration={!item.isFeatured}
                 />
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>
@@ -176,7 +175,6 @@ export const BreakfastPage: React.FC<BreakfastPageProps> = ({
                   photoAsset={item.photoAsset}
                   illustration={item.illustration}
                   aspectClass="aspect-[4/3]"
-                  preferIllustration={item.id !== 'croissant-beurre'}
                 />
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>

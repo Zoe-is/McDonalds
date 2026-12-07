@@ -226,7 +226,6 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                   photoAsset={item.photoAsset}
                   illustration={item.illustration}
                   aspectClass="aspect-[4/3]"
-                  preferIllustration={!item.isFeatured}
                 />
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>

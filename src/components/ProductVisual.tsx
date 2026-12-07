@@ -223,7 +223,7 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
   const showPhoto = Boolean(photoAsset) && !preferIllustration && !imgFailed;
 
   return (
-    <div className={`relative overflow-hidden bg-[#F3F1ED] ${aspectClass} ${className}`}>
+    <div className={`relative overflow-hidden bg-[#FAF9F6] ${aspectClass} ${className}`}>
       {showPhoto ? (
         <img
           src={photoAsset}
@@ -231,7 +231,7 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
           referrerPolicy="no-referrer"
           loading="lazy"
           onError={() => setImgFailed(true)}
-          className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+          className="w-full h-full object-contain p-4 transition-transform duration-300 ease-out group-hover:scale-[1.04]"
         />
       ) : (
         <StudioIllustration kind={illustration} name={name} category={category} />
