@@ -4,6 +4,8 @@ import { REGIONAL_HUBS } from '../data/brandData';
 import type { TrayItem } from '../utils/menuLogic';
 import { GoldenArches } from './BrandMark';
 
+import { ProductVisual } from './ProductVisual';
+
 interface OrderTrayDrawerProps {
   isOpen: boolean;
   tray: TrayItem[];
@@ -173,17 +175,26 @@ export const OrderTrayDrawer: React.FC<OrderTrayDrawerProps> = ({
           ) : (
             <ul className="divide-y divide-[#E6E3DC]">
               {tray.map((item) => (
-                <li key={item.key} className="py-4 flex items-start justify-between gap-4">
-                  <div className="min-w-0">
-                    <p className="text-xs font-medium text-[#5E5A52]">
-                      {item.category} · {item.variationLabel}
-                    </p>
-                    <p className="font-display text-base font-bold text-[#27251F] mt-0.5">
-                      {item.name}
-                    </p>
-                    <p className="text-xs text-[#5E5A52] mt-1">
-                      Price set at restaurant
-                    </p>
+                <li key={item.key} className="py-4 flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <ProductVisual
+                      name={item.name}
+                      category={item.category}
+                      photoAsset={item.photoAsset}
+                      variant="thumb"
+                      aspectClass="w-14 h-14 shrink-0 rounded-md border border-[#E6E3DC]"
+                    />
+                    <div className="min-w-0">
+                      <p className="text-xs font-medium text-[#5E5A52] truncate">
+                        {item.category} · {item.variationLabel}
+                      </p>
+                      <p className="font-display text-base font-bold text-[#27251F] mt-0.5 truncate">
+                        {item.name}
+                      </p>
+                      <p className="text-xs text-[#5E5A52] mt-0.5">
+                        Price set at restaurant
+                      </p>
+                    </div>
                   </div>
 
                   <div className="flex items-center gap-2 shrink-0">

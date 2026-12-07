@@ -78,7 +78,7 @@ export const FOOD_SLIDES: FoodSlide[] = [
     ctaLabel: 'Explore Big Mac',
     ctaPath: '/menu/big-mac',
     imageUrl:
-      'https://s7d1.scene7.com/is/image/mcdonalds/DC_202409_8936_EVM_M_BigMac_Coke_Glassv26_1564x1564?wid=1200&fmt=png-alpha',
+      'https://s7d1.scene7.com/is/image/mcdonalds/DC_202409_8936_EVM_M_BigMac_Coke_Glassv26_1564x1564?wid=960&fmt=webp-alpha',
     imageAlt:
       'Official McDonald’s Big Mac Meal featuring the Big Mac burger, medium golden French fries, and a chilled Coca-Cola glass',
     theme: 'black',
@@ -95,7 +95,7 @@ export const FOOD_SLIDES: FoodSlide[] = [
     ctaLabel: 'Explore Royal Cheese',
     ctaPath: '/menu/royal-cheese',
     imageUrl:
-      'https://s7d1.scene7.com/is/image/mcdonalds/DC_202403_8941_EVM_M_QuarterPounderCheese_Coke_Glassv26_1564x1564?wid=1200&fmt=png-alpha',
+      'https://s7d1.scene7.com/is/image/mcdonalds/DC_202403_8941_EVM_M_QuarterPounderCheese_Coke_Glassv26_1564x1564?wid=960&fmt=webp-alpha',
     imageAlt:
       'Official McDonald’s Royal Cheese Quarter Pounder with Cheese Meal served with golden French fries and Coca-Cola',
     theme: 'red',
@@ -112,7 +112,7 @@ export const FOOD_SLIDES: FoodSlide[] = [
     ctaLabel: 'Explore McNuggets',
     ctaPath: '/menu/chicken-mcnuggets',
     imageUrl:
-      'https://s7d1.scene7.com/is/image/mcdonalds/DC_202403_8946_EVM_M_10McNuggets_Coke_Glassv26_1564x1564?wid=1200&fmt=png-alpha',
+      'https://s7d1.scene7.com/is/image/mcdonalds/DC_202403_8946_EVM_M_10McNuggets_Coke_Glassv26_1564x1564?wid=960&fmt=webp-alpha',
     imageAlt:
       'Official McDonald’s Chicken McNuggets Meal with 10 McNuggets, golden French fries, and an iced Coca-Cola',
     theme: 'white',
@@ -128,8 +128,7 @@ export const FOOD_SLIDES: FoodSlide[] = [
       'Juicy crispy chicken fillet on a warm toasted bun paired with golden French fries and a refreshing cold drink.',
     ctaLabel: 'Explore McCrispy',
     ctaPath: '/menu/mccrispy',
-    imageUrl:
-      'https://s7d1.scene7.com/is/image/mcdonalds/DC_202212_0114_EVM_M_SpicyCrispyChickenSandwich_PotatoBun_1564x1564-1?wid=1200&fmt=png-alpha',
+    imageUrl: '/src/assets/images/mccrispy-meal.webp',
     imageAlt:
       'Official McDonald’s McCrispy Chicken Sandwich Meal with crispy chicken burger, golden fries, and cold soft drink',
     theme: 'yellow',
@@ -146,7 +145,7 @@ export const FOOD_SLIDES: FoodSlide[] = [
     ctaLabel: 'View Filet-O-Fish',
     ctaPath: '/menu/filet-o-fish',
     imageUrl:
-      'https://s7d1.scene7.com/is/image/mcdonalds/DC_202307_8944_EVM_M_Filet-O-Fish_Sprite_1564x1564-1?wid=1200&fmt=png-alpha',
+      'https://s7d1.scene7.com/is/image/mcdonalds/DC_202307_8944_EVM_M_Filet-O-Fish_Sprite_1564x1564-1?wid=960&fmt=webp-alpha',
     imageAlt:
       'Official McDonald’s Filet-O-Fish Meal with steamed bun fish sandwich, golden fries, and Sprite',
     theme: 'black',
@@ -163,7 +162,7 @@ export const FOOD_SLIDES: FoodSlide[] = [
     ctaLabel: 'Explore Breakfast',
     ctaPath: '/breakfast',
     imageUrl:
-      'https://s7d1.scene7.com/is/image/mcdonalds/DC_202603_9840_EVM_HB_BaconEggCheeseMcGriddle_1564x1564?wid=1200&fmt=png-alpha',
+      'https://s7d1.scene7.com/is/image/mcdonalds/DC_202603_9840_EVM_HB_BaconEggCheeseMcGriddle_1564x1564?wid=960&fmt=webp-alpha',
     imageAlt:
       'Official McDonald’s Bacon, Egg & Cheese McGriddles Breakfast Meal with crispy hash brown and brewed McCafé coffee',
     theme: 'red',
@@ -180,7 +179,7 @@ export const FOOD_SLIDES: FoodSlide[] = [
     ctaLabel: 'Morning Menu',
     ctaPath: '/menu/mcgriddles-bacon-egg',
     imageUrl:
-      'https://s7d1.scene7.com/is/image/mcdonalds/DC_202603_9842_EVM_HB_SausageEggCheeseMcGriddle_1564x1564?wid=1200&fmt=png-alpha',
+      'https://s7d1.scene7.com/is/image/mcdonalds/DC_202603_9842_EVM_HB_SausageEggCheeseMcGriddle_1564x1564?wid=960&fmt=webp-alpha',
     imageAlt:
       'Official McDonald’s Sausage, Egg & Cheese McGriddles Breakfast Meal with hash brown and hot coffee cup',
     theme: 'yellow',
@@ -197,7 +196,7 @@ export const FOOD_SLIDES: FoodSlide[] = [
     ctaLabel: 'View Happy Meal',
     ctaPath: '/menu/happy-meal-burger',
     imageUrl:
-      'https://s7d1.scene7.com/is/image/mcdonalds/DC_202606_6975_HamburgerHappyMeal_AppleSlices_WhiteMilkCarton_Left_1564x1564?wid=1200&fmt=png-alpha',
+      'https://s7d1.scene7.com/is/image/mcdonalds/DC_202606_6975_HamburgerHappyMeal_AppleSlices_WhiteMilkCarton_Left_1564x1564?wid=960&fmt=webp-alpha',
     imageAlt:
       'Official McDonald’s Happy Meal red box with hamburger, fries, apple slices, and milk carton',
     theme: 'white',

@@ -65,8 +65,8 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 name={product.name}
                 category={product.category}
                 photoAsset={product.photoAsset}
-                illustration={product.illustration}
                 aspectClass="aspect-[4/3]"
+                loading="eager"
               />
             </div>
           </div>
@@ -224,7 +224,6 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                   name={item.name}
                   category={item.category}
                   photoAsset={item.photoAsset}
-                  illustration={item.illustration}
                   aspectClass="aspect-[4/3]"
                 />
                 <div className="p-5 flex-1 flex flex-col justify-between">

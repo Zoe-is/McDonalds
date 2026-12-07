@@ -56,6 +56,7 @@ export const OffersPage: React.FC<OffersPageProps> = ({
                 src={IMAGE_ASSETS.chickenFries}
                 alt="Official McDonald’s 10-piece Chicken McNuggets Meal with golden French fries and iced Coca-Cola"
                 referrerPolicy="no-referrer"
+                loading="eager"
                 className="w-full aspect-[4/3] object-contain"
               />
             </div>
@@ -177,8 +178,8 @@ export const OffersPage: React.FC<OffersPageProps> = ({
                   name={item.name}
                   category={item.category}
                   photoAsset={item.photoAsset}
-                  illustration={item.illustration}
                   aspectClass="aspect-[4/3]"
+                  loading="eager"
                 />
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>
@@ -239,8 +240,8 @@ export const OffersPage: React.FC<OffersPageProps> = ({
                   name={item.name}
                   category="Happy Meal"
                   photoAsset={item.photoAsset}
-                  illustration={item.illustration}
                   aspectClass="aspect-[4/3]"
+                  loading="eager"
                 />
                 <div className="p-4 flex-1 flex flex-col justify-between">
                   <h3 className="font-display text-sm font-extrabold text-[#27251F]">

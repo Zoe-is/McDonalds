@@ -1,5 +1,7 @@
 import type { FoodSlide } from '../data/slideshowData';
 
+export const SLIDESHOW_AUTOPLAY_MS = 1500;
+
 export const ALLOWED_BRAND_HEX_COLORS = new Set([
   '#DA291C',
   '#FFC72C',
@@ -29,7 +31,8 @@ export function isOfficialProductPhotoUrl(url: string): boolean {
   return (
     url.startsWith('https://s7d1.scene7.com/is/image/mcdonalds/') ||
     url.startsWith('https://eu-images.contentstack.com/v3/assets/blt5004e64d3579c43f/') ||
-    url.startsWith('https://media.mcdonalds.fr/')
+    url.startsWith('https://media.mcdonalds.fr/') ||
+    url.startsWith('/src/assets/images/')
   );
 }
 

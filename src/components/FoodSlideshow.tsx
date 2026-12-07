@@ -1,10 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { BRAND_THEMES, FOOD_SLIDES } from '../data/slideshowData';
 import {
+  SLIDESHOW_AUTOPLAY_MS,
   formatSlideNumber,
   getNextSlideIndex,
-  getPrevSlideIndex,
 } from '../utils/slideshowLogic';
 
 interface FoodSlideshowProps {
@@ -16,56 +16,41 @@ interface FoodSlideshowProps {
 export const FoodSlideshow: React.FC<FoodSlideshowProps> = ({
   onNavigate,
   onOpenTray,
-  autoPlayMs = 5500,
+  autoPlayMs = SLIDESHOW_AUTOPLAY_MS,
 }) => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const [isHoveredOrFocused, setIsHoveredOrFocused] = useState(false);
   const [failedSlides, setFailedSlides] = useState<Record<string, boolean>>({});
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   const totalSlides = FOOD_SLIDES.length;
   const activeSlide = FOOD_SLIDES[activeIndex] ?? FOOD_SLIDES[0];
   const theme = BRAND_THEMES[activeSlide.theme];
 
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return;
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setPrefersReducedMotion(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
-
   const goToNext = useCallback(() => {
     setActiveIndex((prev) => getNextSlideIndex(prev, totalSlides));
-  }, [totalSlides]);
-
-  const goToPrev = useCallback(() => {
-    setActiveIndex((prev) => getPrevSlideIndex(prev, totalSlides));
   }, [totalSlides]);
 
   const goToSlide = useCallback((index: number) => {
     setActiveIndex(index);
   }, []);
 
+  // Preload all slide images immediately so transitions never flash blank frames
   useEffect(() => {
-    if (isPaused || isHoveredOrFocused || prefersReducedMotion || totalSlides <= 1) {
+    if (typeof window === 'undefined') return;
+    FOOD_SLIDES.forEach((slide) => {
+      const preload = new window.Image();
+      preload.referrerPolicy = 'no-referrer';
+      preload.src = slide.imageUrl;
+    });
+  }, []);
+
+  // Continuous automatic transitions every 1.5s across desktop and mobile
+  useEffect(() => {
+    if (totalSlides <= 1) {
       return;
     }
     const timer = window.setInterval(goToNext, autoPlayMs);
     return () => window.clearInterval(timer);
-  }, [autoPlayMs, goToNext, isHoveredOrFocused, isPaused, prefersReducedMotion, totalSlides]);
-
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
-    if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      goToNext();
-    } else if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      goToPrev();
-    }
-  };
+  }, [autoPlayMs, goToNext, totalSlides]);
 
   // Strict WCAG AA contrast pairings using exclusively #DA291C, #FFC72C, #FFFFFF, #27251F
   const isLightCanvas = theme.key === 'white' || theme.key === 'yellow';
@@ -103,21 +88,11 @@ export const FoodSlideshow: React.FC<FoodSlideshowProps> = ({
       aria-label="McDonald's Featured Meals Hero Slideshow"
       data-testid="food-slideshow"
       data-active-slide={activeSlide.id}
-      tabIndex={0}
-      onKeyDown={handleKeyDown}
-      onMouseEnter={() => setIsHoveredOrFocused(true)}
-      onMouseLeave={() => setIsHoveredOrFocused(false)}
-      onFocusCapture={() => setIsHoveredOrFocused(true)}
-      onBlurCapture={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-          setIsHoveredOrFocused(false);
-        }
-      }}
       style={{
         backgroundColor: theme.backgroundHex,
         color: theme.textHex,
       }}
-      className="relative w-full overflow-hidden border-b border-[#27251F]/10 transition-colors duration-500 ease-out focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#FFC72C]"
+      className="relative w-full overflow-hidden border-b border-[#27251F]/10 transition-colors duration-300 ease-out"
     >
       {/* Subtle Studio Spotlight Glow (only on cutout slides so high-key-white stays pure #FFFFFF) */}
       {activeSlide.presentation === 'cutout' && (
@@ -218,7 +193,7 @@ export const FoodSlideshow: React.FC<FoodSlideshowProps> = ({
                 <div
                   key={slide.id}
                   aria-hidden={!isActive}
-                  className={`absolute inset-0 flex items-center justify-center transition-all duration-500 ease-out ${
+                  className={`absolute inset-0 flex items-center justify-center transition-all duration-300 ease-out ${
                     isActive
                       ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto z-10'
                       : 'opacity-0 scale-95 translate-y-2 pointer-events-none z-0'
@@ -231,7 +206,8 @@ export const FoodSlideshow: React.FC<FoodSlideshowProps> = ({
                           src={slide.imageUrl}
                           alt={slide.imageAlt}
                           referrerPolicy="no-referrer"
-                          loading={index <= 1 || isActive ? 'eager' : 'lazy'}
+                          loading="eager"
+                          decoding="async"
                           onError={() =>
                             setFailedSlides((prev) => ({ ...prev, [slide.id]: true }))
                           }
@@ -253,7 +229,8 @@ export const FoodSlideshow: React.FC<FoodSlideshowProps> = ({
                           src={slide.imageUrl}
                           alt={slide.imageAlt}
                           referrerPolicy="no-referrer"
-                          loading={index <= 1 || isActive ? 'eager' : 'lazy'}
+                          loading="eager"
+                          decoding="async"
                           onError={() =>
                             setFailedSlides((prev) => ({ ...prev, [slide.id]: true }))
                           }
@@ -276,7 +253,8 @@ export const FoodSlideshow: React.FC<FoodSlideshowProps> = ({
                           src={slide.imageUrl}
                           alt={slide.imageAlt}
                           referrerPolicy="no-referrer"
-                          loading={index <= 1 || isActive ? 'eager' : 'lazy'}
+                          loading="eager"
+                          decoding="async"
                           onError={() =>
                             setFailedSlides((prev) => ({ ...prev, [slide.id]: true }))
                           }
@@ -327,56 +305,12 @@ export const FoodSlideshow: React.FC<FoodSlideshowProps> = ({
           />
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
-          {/* Prev / Play-Pause / Next Controls */}
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={goToPrev}
-              aria-label="Previous slide"
-              style={controlSurfaceStyle}
-              className="inline-flex items-center justify-center w-11 h-11 rounded-md border transition-opacity hover:opacity-80 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC72C]"
-            >
-              <ChevronLeft className="w-5 h-5" aria-hidden="true" />
-            </button>
-
-            <button
-              type="button"
-              onClick={goToNext}
-              aria-label="Next slide"
-              style={controlSurfaceStyle}
-              className="inline-flex items-center justify-center w-11 h-11 rounded-md border transition-opacity hover:opacity-80 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC72C]"
-            >
-              <ChevronRight className="w-5 h-5" aria-hidden="true" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setIsPaused((prev) => !prev)}
-              aria-label={isPaused ? 'Play slideshow' : 'Pause slideshow'}
-              aria-pressed={isPaused}
-              style={controlSurfaceStyle}
-              className="inline-flex items-center gap-2 h-11 px-3.5 rounded-md border text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-opacity hover:opacity-80 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC72C]"
-            >
-              {isPaused ? (
-                <>
-                  <Play className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Play</span>
-                </>
-              ) : (
-                <>
-                  <Pause className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Pause</span>
-                </>
-              )}
-            </button>
-          </div>
-
-          {/* Desktop 10-Slide Named Tablist (fits cleanly in one unclipped row) */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-center gap-4">
+          {/* Desktop Named Tablist (fits cleanly in one unclipped row) */}
           <div
             role="tablist"
             aria-label="Select food slide"
-            className="hidden lg:flex items-center justify-end gap-1 min-w-0"
+            className="hidden lg:flex items-center justify-center gap-1.5 min-w-0 w-full"
           >
             {FOOD_SLIDES.map((slide, index) => {
               const isSelected = index === activeIndex;
@@ -398,7 +332,7 @@ export const FoodSlideshow: React.FC<FoodSlideshowProps> = ({
                           color: theme.textHex,
                         }
                   }
-                  className={`px-2.5 py-2 rounded-md text-xs font-bold whitespace-nowrap shrink-0 transition-opacity cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC72C] ${
+                  className={`px-3 py-2 rounded-md text-xs font-bold whitespace-nowrap shrink-0 transition-opacity cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC72C] ${
                     isSelected ? 'opacity-100' : 'opacity-75 hover:opacity-100'
                   }`}
                 >
@@ -409,7 +343,7 @@ export const FoodSlideshow: React.FC<FoodSlideshowProps> = ({
           </div>
 
           {/* Mobile/Tablet Compact Slide Indicator (zero horizontal clipping on 390px) */}
-          <div className="flex lg:hidden items-center gap-3 min-w-0">
+          <div className="flex lg:hidden items-center justify-center gap-3 min-w-0 w-full">
             <span className="text-xs font-bold whitespace-nowrap truncate">
               <span className="tabular-nums">{formatSlideNumber(activeIndex)}</span>
               <span className="opacity-60 mx-1">/</span>

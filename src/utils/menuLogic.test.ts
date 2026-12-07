@@ -12,6 +12,7 @@ import {
   validateContactForm,
   parseRoute,
 } from './menuLogic';
+import { isOfficialProductPhotoUrl } from './slideshowLogic';
 
 test('menu data covers all 12 required categories with products', () => {
   assert.equal(MENU_CATEGORIES.length, 12);
@@ -135,4 +136,22 @@ test('parseRoute resolves valid routes, categories, products, and 404s', () => {
   assert.equal(parseRoute('/nonexistent').route, 'not-found');
   assert.equal(parseRoute('/menu/not-a-real-burger').route, 'not-found');
   assert.equal(parseRoute('/menu/big-mac/extra').route, 'not-found');
+});
+
+test('every menu product has an authentic verified McDonald’s photograph', () => {
+  assert.equal(MENU_PRODUCTS.length, 63);
+  for (const product of MENU_PRODUCTS) {
+    assert.ok(
+      typeof product.photoAsset === 'string' && product.photoAsset.length > 0,
+      `Product ${product.id} must have a photoAsset`
+    );
+    assert.ok(
+      isOfficialProductPhotoUrl(product.photoAsset),
+      `Product ${product.id} must use a verified official McDonald's CDN URL`
+    );
+    assert.ok(
+      !product.photoAsset.includes('17964089'),
+      `Product ${product.id} must never reference generated jpg assets`
+    );
+  }
 });

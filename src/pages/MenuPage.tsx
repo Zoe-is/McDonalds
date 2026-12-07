@@ -33,14 +33,14 @@ const CATEGORY_SPOTLIGHT_PHOTO: Record<string, string> = {
   Chicken: IMAGE_ASSETS.chickenFries,
   Fish: IMAGE_ASSETS.burgerHero,
   Vegetarian: IMAGE_ASSETS.wrapsSalads,
-  Wraps: IMAGE_ASSETS.wrapsSalads,
+  Wraps: IMAGE_ASSETS.wrapHero,
   Salads: IMAGE_ASSETS.wrapsSalads,
   'Sides & Fries': IMAGE_ASSETS.chickenFries,
   Breakfast: IMAGE_ASSETS.breakfastCoffee,
   'Desserts & Ice Cream': IMAGE_ASSETS.dessertsSweets,
   'Cold Drinks': IMAGE_ASSETS.coldDrinks,
-  'Hot Drinks': IMAGE_ASSETS.breakfastCoffee,
-  'Happy Meal': IMAGE_ASSETS.chickenFries,
+  'Hot Drinks': IMAGE_ASSETS.hotDrinks,
+  'Happy Meal': IMAGE_ASSETS.happyMeal,
 };
 
 export const MenuPage: React.FC<MenuPageProps> = ({
@@ -268,6 +268,7 @@ export const MenuPage: React.FC<MenuPageProps> = ({
                     }
                     alt={spotlightProduct.name}
                     referrerPolicy="no-referrer"
+                    loading="eager"
                     className="w-full h-full max-h-[320px] object-contain"
                   />
                 </div>
@@ -328,8 +329,8 @@ export const MenuPage: React.FC<MenuPageProps> = ({
                         name={item.name}
                         category={item.category}
                         photoAsset={item.photoAsset}
-                        illustration={item.illustration}
                         aspectClass="aspect-[4/3]"
+                        loading="eager"
                       />
                       <div className="p-5 flex-1 flex flex-col justify-between">
                         <div>
@@ -378,7 +379,7 @@ export const MenuPage: React.FC<MenuPageProps> = ({
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {gridProducts.map((product) => (
+                {gridProducts.map((product, index) => (
                   <article
                     key={product.id}
                     className="group border border-[#E6E3DC] rounded-lg overflow-hidden bg-white flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5"
@@ -387,8 +388,8 @@ export const MenuPage: React.FC<MenuPageProps> = ({
                       name={product.name}
                       category={product.category}
                       photoAsset={product.photoAsset}
-                      illustration={product.illustration}
                       aspectClass="aspect-[4/3]"
+                      loading={index < 6 ? 'eager' : 'lazy'}
                     />
                     <div className="p-6 flex-1 flex flex-col justify-between">
                       <div>

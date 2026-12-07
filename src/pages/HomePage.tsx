@@ -56,8 +56,8 @@ export const HomePage: React.FC<HomePageProps> = ({
               name={bigMac.name}
               category={bigMac.category}
               photoAsset={bigMac.photoAsset}
-              illustration={bigMac.illustration}
               aspectClass="aspect-[16/10]"
+              loading="eager"
             />
             <div className="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
               <div>
@@ -95,8 +95,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                     name={item.name}
                     category={item.category}
                     photoAsset={item.photoAsset}
-                    illustration={item.illustration}
                     aspectClass="h-full min-h-[140px]"
+                    loading="eager"
                   />
                 </div>
                 <div className="col-span-7 p-5 flex flex-col justify-between">

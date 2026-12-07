@@ -76,6 +76,7 @@ export const BreakfastPage: React.FC<BreakfastPageProps> = ({
                 src={IMAGE_ASSETS.breakfastCoffee}
                 alt="Official McDonald’s Egg McMuffin breakfast sandwich"
                 referrerPolicy="no-referrer"
+                loading="eager"
                 className="w-full aspect-[4/3] object-contain"
               />
             </div>
@@ -110,8 +111,8 @@ export const BreakfastPage: React.FC<BreakfastPageProps> = ({
                   name={item.name}
                   category={item.category}
                   photoAsset={item.photoAsset}
-                  illustration={item.illustration}
                   aspectClass="aspect-[4/3]"
+                  loading="eager"
                 />
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>
@@ -173,7 +174,6 @@ export const BreakfastPage: React.FC<BreakfastPageProps> = ({
                   name={item.name}
                   category={item.category}
                   photoAsset={item.photoAsset}
-                  illustration={item.illustration}
                   aspectClass="aspect-[4/3]"
                 />
                 <div className="p-5 flex-1 flex flex-col justify-between">
@@ -296,9 +296,17 @@ export const BreakfastPage: React.FC<BreakfastPageProps> = ({
             {hotDrinks.map((drink) => (
               <div
                 key={drink.id}
-                className="border border-white/15 rounded-lg p-5 bg-white/5 flex flex-col justify-between"
+                className="group border border-white/15 rounded-lg p-5 bg-white/5 flex flex-col justify-between"
               >
                 <div>
+                  <ProductVisual
+                    name={drink.name}
+                    category={drink.category}
+                    photoAsset={drink.photoAsset}
+                    variant="dark"
+                    aspectClass="aspect-[4/3]"
+                    className="rounded-md mb-4 border border-white/10"
+                  />
                   <p className="text-xs font-semibold text-[#FFC72C]">
                     McCafé Hot Drinks
                   </p>

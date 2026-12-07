@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { BRAND_THEMES, FOOD_SLIDES } from '../data/slideshowData';
 import {
   ALLOWED_BRAND_HEX_COLORS,
+  SLIDESHOW_AUTOPLAY_MS,
   clampSlideIndex,
   formatSlideNumber,
   getNextSlideIndex,
@@ -10,6 +11,10 @@ import {
   isOfficialProductPhotoUrl,
   validateSlideshowCatalog,
 } from './slideshowLogic';
+
+test('slideshow autoplay interval is set to 1.5 seconds (1500ms)', () => {
+  assert.equal(SLIDESHOW_AUTOPLAY_MS, 1500);
+});
 
 test('hero meal slideshow contains at least 7 distinct meals with valid CTAs and copy', () => {
   assert.ok(FOOD_SLIDES.length >= 7, 'Must have at least 7 meal slides');

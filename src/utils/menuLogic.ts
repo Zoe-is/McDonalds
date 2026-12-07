@@ -80,7 +80,7 @@ export interface TrayItem {
   category: MenuCategory;
   variationLabel: string;
   quantity: number;
-  photoAsset?: string;
+  photoAsset: string;
 }
 
 export interface ContactFormValues {
